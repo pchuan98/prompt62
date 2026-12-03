@@ -1,0 +1,55 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/steer.py\"",
+            "commandWindows": "python (Join-Path $env:PLUGIN_ROOT 'hooks/steer.py')",
+            "additionalContextLimit": 0,
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/steer.py\"",
+            "commandWindows": "python (Join-Path $env:PLUGIN_ROOT 'hooks/steer.py')",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/steer.py\"",
+            "commandWindows": "python (Join-Path $env:PLUGIN_ROOT 'hooks/steer.py')",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(?:(?:multi_agent_v1|collaboration)\\.?)?wait_agent$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/steer.py\"",
+            "commandWindows": "python (Join-Path $env:PLUGIN_ROOT 'hooks/steer.py')",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "prompt62",
+  "version": "2.1.0",
+  "description": "Session instructions and turn reminders for Codex.",
+  "hooks": "./hooks/hooks.json"
+}
